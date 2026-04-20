@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScholarSync • Study Tools</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="sidebar-overlay" class="sidebar-overlay lg:hidden" onclick="closeSidebar()"></div>
+
+    <div class="flex min-h-screen">
+        <aside id="sidebar" class="sidebar w-72 flex flex-col animate-slide-in">
+            <div class="flex items-center gap-3 px-6 pt-6 pb-4">
+                <div class="neu-card w-11 h-11 rounded-xl flex items-center justify-center text-2xl">📚</div>
+                <h1 class="text-xl font-display font-semibold">ScholarSync</h1>
+            </div>
+
+            <nav class="flex-1 px-3 py-4 space-y-1">
+                <a href="index.html" class="nav-item"><span class="text-xl">🏠</span><span>Dashboard</span></a>
+                <a href="tasks.html" class="nav-item"><span class="text-xl">✅</span><span>Tasks</span></a>
+                <div class="nav-item active"><span class="text-xl">🧮</span><span>Study Tools</span></div>
+                <a href="chatdipper.html" class="nav-item"><span class="text-xl">💬</span><span>ChatDipper</span></a>
+                <a href="ecosystem.html" class="nav-item"><span class="text-xl">🗂️</span><span>Ecosystem</span></a>
+            </nav>
+
+            <div class="neu-card mx-4 mb-4 p-4">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-sm text-secondary">Study Streak</span>
+                    <span class="font-semibold" style="color: #F59E0B;">🔥 7 days</span>
+                </div>
+                <div class="streak-bar h-2"><div class="streak-fill" style="width: 70%;"></div></div>
+            </div>
+
+            <a href="index.html" class="neu-card mx-4 mb-6 flex items-center gap-3 p-3 rounded-xl">
+                <div class="neu-card w-11 h-11 rounded-xl flex items-center justify-center text-2xl" style="background: linear-gradient(135deg, #8B5CF6, #06B6D4);">👨‍🎓</div>
+                <div class="flex-1"><div class="font-medium">Alex Rivera</div><div class="text-xs text-muted">CSE • Year 3</div></div>
+            </a>
+        </aside>
+
+        <main class="flex-1 flex flex-col overflow-hidden">
+            <header class="h-16 border-b border-[var(--border-color)] flex items-center justify-between px-6" style="background: var(--neu-bg);">
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleSidebar()" class="lg:hidden text-2xl p-2 neu-btn rounded-lg">☰</button>
+                    <h2 class="text-lg font-display font-semibold">Study Tools</h2>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="showAddTaskModal()" class="neu-btn-primary neu-btn flex items-center gap-2 px-4"><span class="text-lg">+</span><span>NEW TASK</span></button>
+                    <button onclick="toggleTheme()" class="theme-toggle text-xl p-2 rounded-lg">🌙</button>
+                </div>
+            </header>
+
+            <div class="flex-1 p-6 lg:p-8 overflow-auto">
+                <div class="max-w-4xl mx-auto">
+                    <h3 class="text-2xl font-display font-semibold mb-6">Math Suite</h3>
+                    
+                    <!-- Tabs -->
+                    <div class="flex border-b border-[var(--border-color)] mb-6 overflow-x-auto">
+                        <button onclick="showToolTab(0)" class="tool-tab active">🧮 Calculator</button>
+                        <button onclick="showToolTab(1)" class="tool-tab">📈 Polynomial Roots</button>
+                        <button onclick="showToolTab(2)" class="tool-tab">🔢 Matrix Calculator</button>
+                    </div>
+
+                    <!-- Calculator -->
+                    <div id="tool-0" class="tool-content">
+                        <div class="neu-card p-6 max-w-sm mx-auto">
+                            <input type="text" value="1,234.56" class="neu-input text-right text-3xl mb-6" readonly>
+                            <div class="grid grid-cols-4 gap-3">
+                                <button class="calc-btn calc-btn-clear h-14 text-lg font-medium">C</button>
+                                <button class="calc-btn h-14 text-lg bg-[var(--neu-bg)]">(</button>
+                                <button class="calc-btn h-14 text-lg bg-[var(--neu-bg)])</button>
+                                <button class="calc-btn calc-btn-operator h-14 text-lg">÷</button>
+                                <button class="calc-btn h-14 text-lg">7</button>
+                                <button class="calc-btn h-14 text-lg">8</button>
+                                <button class="calc-btn h-14 text-lg">9</button>
+                                <button class="calc-btn calc-btn-operator h-14 text-lg">×</button>
+                                <button class="calc-btn h-14 text-lg">4</button>
+                                <button class="calc-btn h-14 text-lg">5</button>
+                                <button class="calc-btn h-14 text-lg">6</button>
+                                <button class="calc-btn calc-btn-operator h-14 text-lg">−</button>
+                                <button class="calc-btn h-14 text-lg">1</button>
+                                <button class="calc-btn h-14 text-lg">2</button>
+                                <button class="calc-btn h-14 text-lg">3</button>
+                                <button class="calc-btn calc-btn-operator h-14 text-lg">+</button>
+                                <button class="col-span-2 calc-btn h-14 text-lg">0</button>
+                                <button class="calc-btn h-14 text-lg">.</button>
+                                <button class="calc-btn calc-btn-equals h-14 text-lg">=</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Polynomial -->
+                    <div id="tool-1" class="tool-content hidden">
+                        <div class="neu-card p-6">
+                            <div class="flex items-center gap-4 mb-6">
+                                <label class="font-medium">Degree:</label>
+                                <select class="neu-select">
+                                    <option>1st degree</option>
+                                    <option selected>2nd degree</option>
+                                    <option>3rd degree</option>
+                                    <option>4th degree</option>
+                                </select>
+                            </div>
+                            <div class="grid grid-cols-3 gap-3 mb-6">
+                                <div class="text-center"><input type="number" value="2" class="neu-input text-center"><div class="text-xs text-muted mt-1">x²</div></div>
+                                <div class="text-center"><input type="number" value="-5" class="neu-input text-center"><div class="text-xs text-muted mt-1">x¹</div></div>
+                                <div class="text-center"><input type="number" value="3" class="neu-input text-center"><div class="text-xs text-muted mt-1">x⁰</div></div>
+                            </div>
+                            <button class="neu-btn-primary neu-btn w-full py-3 rounded-xl font-semibold">Find Roots</button>
+                            <div class="neu-card-inset p-4 mt-6 font-mono">
+                                <div class="text-sm text-muted mb-2">2x² - 5x + 3 = 0</div>
+                                <div class="text-xl font-display font-semibold" style="color: #00D4FF;">x₁ = 1.5000 &nbsp;&nbsp; x₂ = 1.0000</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Matrix -->
+                    <div id="tool-2" class="tool-content hidden">
+                        <div class="neu-card p-6">
+                            <div class="flex items-center gap-4 mb-6">
+                                <label class="font-medium">Matrix size:</label>
+                                <select class="neu-select">
+                                    <option>1×1</option>
+                                    <option selected>2×2</option>
+                                    <option>3×3</option>
+                                    <option>4×4</option>
+                                </select>
+                                <button class="neu-btn-primary neu-btn px-6 py-2 rounded-xl">Calculate</button>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3 mb-6 max-w-[140px]">
+                                <input type="number" value="2" class="neu-input text-center h-12">
+                                <input type="number" value="1" class="neu-input text-center h-12">
+                                <input type="number" value="1" class="neu-input text-center h-12">
+                                <input type="number" value="3" class="neu-input text-center h-12">
+                            </div>
+                            <div class="grid grid-cols-2 gap-6">
+                                <div>
+                                    <div class="text-xs text-muted mb-2">Determinant</div>
+                                    <div class="text-3xl font-display font-bold">4</div>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-muted mb-2">Inverse</div>
+                                    <div class="grid grid-cols-2 gap-1 p-1 neu-card rounded-lg">
+                                        <div class="neu-card-inset p-2 text-center text-sm text-cyan-400">0.75</div>
+                                        <div class="neu-card-inset p-2 text-center text-sm text-cyan-400">-0.25</div>
+                                        <div class="neu-card-inset p-2 text-center text-sm text-cyan-400">-0.25</div>
+                                        <div class="neu-card-inset p-2 text-center text-sm text-cyan-400">0.50</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="add-task-modal" class="modal-backdrop" onclick="if(event.target.id === 'add-task-modal') hideAddTaskModal()">
+        <div class="modal-content">
+            <h4 class="text-xl font-display font-semibold mb-6">Create New Task</h4>
+            <div class="space-y-4">
+                <input id="task-title" type="text" placeholder="Task title *" class="neu-input">
+                <textarea id="task-desc" placeholder="Description" class="neu-input h-24" style="resize: none;"></textarea>
+                <div class="grid grid-cols-2 gap-4">
+                    <input type="date" class="neu-input">
+                    <select class="neu-select w-full"><option>High</option><option selected>Normal</option><option>Low</option></select>
+                </div>
+                <input id="task-subject" type="text" placeholder="Subject" class="neu-input">
+            </div>
+            <div class="flex gap-4 mt-6">
+                <button onclick="hideAddTaskModal()" class="neu-btn flex-1 py-3 rounded-xl">Cancel</button>
+                <button onclick="createTask()" class="neu-btn-primary neu-btn flex-1 py-3 rounded-xl font-semibold">Create Task</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

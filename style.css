@@ -1,0 +1,823 @@
+/* ========================================
+   ScholarSync - Premium Neumorphic Design System
+   Flawless Layout + 60fps Animations
+   ======================================== */
+
+/* ========================================
+   Google Fonts
+   ======================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* ========================================
+   CSS Variables - Neumorphic Theme System
+   ======================================== */
+:root {
+    /* ===================== LIGHT THEME ===================== */
+    --neu-bg-light: #E0E5EC;
+    --neu-bg-light-2: #D1D9E6;
+    
+    /* Light shadows */
+    --neu-light-light: #FFFFFF;
+    --neu-dark-light: #A3B1C6;
+    --neu-shadow-outset: 8px 8px 16px #A3B1C6, -8px -8px 16px #FFFFFF;
+    --neu-shadow-outset-sm: 4px 4px 8px #A3B1C6, -4px -4px 8px #FFFFFF;
+    --neu-shadow-inset: inset 4px 4px 8px #A3B1C6, inset -4px -4px 8px #FFFFFF;
+    --neu-shadow-inset-sm: inset 2px 2px 4px #A3B1C6, inset -2px -2px 4px #FFFFFF;
+    
+    /* Text - Light */
+    --text-primary-light: #2D3748;
+    --text-secondary-light: #4A5568;
+    --text-muted-light: #718096;
+    
+    /* ===================== DARK THEME ===================== */
+    --neu-bg-dark: #1A1B1E;
+    --neu-bg-dark-2: #25262B;
+    --neu-bg-dark-3: #2D2E32;
+    
+    /* Dark shadows */
+    --neu-light-dark: #2D2E32;
+    --neu-dark-dark: #0D0E0F;
+    --neu-shadow-outset-dark: 8px 8px 16px #0D0E0F, -8px -8px 16px #2D2E32;
+    --neu-shadow-outset-sm-dark: 4px 4px 8px #0D0E0F, -4px -4px 8px #2D2E32;
+    --neu-shadow-inset-dark: inset 4px 4px 8px #0D0E0F, inset -4px -4px 8px #2D2E32;
+    --neu-shadow-inset-sm-dark: inset 2px 2px 4px #0D0E0F, inset -2px -2px 4px #2D2E32;
+    
+    /* Text - Dark */
+    --text-primary-dark: #F7FAFC;
+    --text-secondary-dark: #CBD5E0;
+    --text-muted-dark: #718096;
+    
+    /* Accent Colors */
+    --accent-cyan: #00D4FF;
+    --accent-violet: #8B5CF6;
+    --accent-glow: rgba(0, 212, 255, 0.3);
+    
+    /* Priority Colors */
+    --priority-high: #EF4444;
+    --priority-normal: #F59E0B;
+    --priority-low: #10B981;
+    
+    /* Typography */
+    --font-body: 'Inter', sans-serif;
+    --font-display: 'Space Grotesk', sans-serif;
+    
+    /* Easing */
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out-expo: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ========================================
+   Theme-Specific Variables
+   ======================================== */
+[data-theme="light"] {
+    --neu-bg: var(--neu-bg-light);
+    --neu-bg-2: var(--neu-bg-light-2);
+    --neu-shadow-outset: var(--neu-shadow-outset);
+    --neu-shadow-outset-sm: var(--neu-shadow-outset-sm);
+    --neu-shadow-inset: var(--neu-shadow-inset);
+    --neu-shadow-inset-sm: var(--neu-shadow-inset-sm);
+    --text-primary: var(--text-primary-light);
+    --text-secondary: var(--text-secondary-light);
+    --text-muted: var(--text-muted-light);
+    --border-color: #CBD5E0;
+}
+
+[data-theme="dark"] {
+    --neu-bg: var(--neu-bg-dark);
+    --neu-bg-2: var(--neu-bg-dark-2);
+    --neu-bg-3: var(--neu-bg-dark-3);
+    --neu-shadow-outset: var(--neu-shadow-outset-dark);
+    --neu-shadow-outset-sm: var(--neu-shadow-outset-sm-dark);
+    --neu-shadow-inset: var(--neu-shadow-inset-dark);
+    --neu-shadow-inset-sm: var(--neu-shadow-inset-sm-dark);
+    --text-primary: var(--text-primary-dark);
+    --text-secondary: var(--text-secondary-dark);
+    --text-muted: var(--text-muted-dark);
+    --border-color: #3F3F46;
+}
+
+/* ========================================
+   Reset & Base
+   ======================================== */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--neu-bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background-color 0.3s var(--ease-out-expo), color 0.3s var(--ease-out-expo);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+/* ========================================
+   Neumorphic Components
+   ======================================== */
+
+/* Card - Outset */
+.neu-card {
+    background: var(--neu-bg);
+    box-shadow: var(--neu-shadow-outset);
+    border-radius: 1.25rem;
+    transition: box-shadow 0.25s var(--ease-out-expo), transform 0.25s var(--ease-out-expo);
+}
+
+.neu-card-sm {
+    background: var(--neu-bg);
+    box-shadow: var(--neu-shadow-outset-sm);
+    border-radius: 1rem;
+    transition: box-shadow 0.2s var(--ease-out-expo), transform 0.2s var(--ease-out-expo);
+}
+
+/* Card - Inset */
+.neu-card-inset {
+    background: var(--neu-bg);
+    box-shadow: var(--neu-shadow-inset);
+    border-radius: 1rem;
+}
+
+/* Button */
+.neu-btn {
+    background: var(--neu-bg);
+    box-shadow: var(--neu-shadow-outset-sm);
+    border-radius: 1rem;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    font-family: var(--font-body);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s var(--ease-out-expo);
+}
+
+.neu-btn:hover {
+    box-shadow: var(--neu-shadow-outset);
+    transform: translateY(-2px);
+}
+
+.neu-btn:active {
+    box-shadow: var(--neu-shadow-inset-sm);
+    transform: scale(0.97);
+}
+
+/* Primary Button */
+.neu-btn-primary {
+    background: linear-gradient(145deg, var(--accent-cyan), #00B4D8);
+    color: white;
+    box-shadow: 4px 4px 8px rgba(0, 180, 216, 0.3), -4px -4px 8px rgba(255, 255, 255, 0.1);
+}
+
+.neu-btn-primary:hover {
+    box-shadow: 6px 6px 12px rgba(0, 180, 216, 0.4), -6px -6px 12px rgba(255, 255, 255, 0.15);
+}
+
+.neu-btn-primary:active {
+    box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Input */
+.neu-input {
+    background: var(--neu-bg);
+    box-shadow: var(--neu-shadow-inset-sm);
+    border: none;
+    border-radius: 1rem;
+    padding: 0.875rem 1rem;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    outline: none;
+    transition: box-shadow 0.2s var(--ease-out-expo);
+    width: 100%;
+}
+
+.neu-input::placeholder {
+    color: var(--text-muted);
+}
+
+.neu-input:focus {
+    box-shadow: var(--neu-shadow-inset), 0 0 0 3px var(--accent-glow);
+}
+
+/* Select */
+.neu-select {
+    background: var(--neu-bg);
+    box-shadow: var(--neu-shadow-inset-sm);
+    border: none;
+    border-radius: 1rem;
+    padding: 0.875rem 2.5rem 0.875rem 1rem;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23718096'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1rem;
+    transition: box-shadow 0.2s var(--ease-out-expo);
+}
+
+.neu-select:focus {
+    box-shadow: var(--neu-shadow-inset), 0 0 0 3px var(--accent-glow);
+}
+
+/* ========================================
+   Navigation
+   ======================================== */
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem 1.25rem;
+    border-radius: 1rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s var(--ease-out-expo);
+}
+
+.nav-item:hover {
+    background: var(--neu-bg-2);
+    color: var(--text-primary);
+}
+
+.nav-item.active {
+    background: var(--neu-bg);
+    box-shadow: var(--neu-shadow-inset-sm);
+    color: var(--accent-cyan);
+}
+
+/* ========================================
+   Progress Ring - Perfectly Centered
+   ======================================== */
+.progress-ring-container {
+    position: relative;
+    width: 80px;
+    height: 80px;
+}
+
+.progress-ring {
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+}
+
+.progress-ring-bg {
+    fill: none;
+    stroke: var(--neu-bg-2);
+    stroke-width: 6;
+}
+
+.progress-ring-fill {
+    fill: none;
+    stroke: var(--accent-cyan);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 226.2;
+    stroke-dashoffset: 226.2;
+    transition: stroke-dashoffset 1.5s var(--ease-out-expo);
+}
+
+.progress-ring-fill.animated {
+    animation: progressFill 1.5s var(--ease-out-expo) 0.3s forwards;
+}
+
+@keyframes progressFill {
+    to { stroke-dashoffset: 72.4; }
+}
+
+/* Perfect centering - CRITICAL */
+.progress-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--accent-cyan);
+}
+
+/* ========================================
+   Task Card
+   ======================================== */
+.task-card {
+    background: var(--neu-bg);
+    box-shadow: var(--neu-shadow-outset-sm);
+    border-radius: 1.25rem;
+    padding: 1.25rem;
+    transition: all 0.25s var(--ease-out-expo);
+    border-left: 4px solid transparent;
+    cursor: pointer;
+}
+
+.task-card:hover {
+    box-shadow: var(--neu-shadow-outset);
+    transform: translateY(-6px);
+}
+
+.task-card[data-priority="high"] { border-left-color: var(--priority-high); }
+.task-card[data-priority="normal"] { border-left-color: var(--priority-normal); }
+.task-card[data-priority="low"] { border-left-color: var(--priority-low); }
+
+/* ========================================
+   Custom Animated Checkbox
+   ======================================== */
+.checkbox-neu {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 24px;
+    height: 24px;
+    background: var(--neu-bg);
+    box-shadow: var(--neu-shadow-inset-sm);
+    border-radius: 8px;
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+    transition: all 0.15s var(--ease-out-expo);
+}
+
+.checkbox-neu:checked {
+    background: var(--accent-cyan);
+    box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.checkbox-neu:checked::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 14px;
+    border: solid white;
+    border-width: 0 3px 3px 0;
+    transform: translate(-50%, -60%) rotate(45deg);
+    animation: checkPop 0.2s var(--ease-out-expo) forwards;
+}
+
+@keyframes checkPop {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0); }
+    100% { opacity: 1; transform: translate(-50%, -60%) rotate(45deg) scale(1); }
+}
+
+/* ========================================
+   Strikethrough Animation - CSS ONLY METHOD
+   ======================================== */
+.task-title {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-top: 0.75rem;
+    transition: all 0.3s var(--ease-out-expo);
+    position: relative;
+    display: inline-block;
+}
+
+.task-desc {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    margin-top: 0.375rem;
+    line-height: 1.5;
+    transition: all 0.3s var(--ease-out-expo);
+}
+
+/* ========================================
+   PURE CSS: Strikethrough triggered ONLY by checkbox :checked
+   Uses sibling combinator (~) to target text after checkbox
+   ======================================== */
+
+/* When checkbox is checked, fade the title and description to muted gray */
+.task-checkbox:checked ~ .task-title,
+.task-checkbox:checked ~ .task-desc {
+    color: var(--text-muted);
+    text-decoration: line-through;
+    transition: all 0.4s var(--ease-out-expo);
+}
+
+/* Animated strikethrough line - wipes across from left to right */
+.task-checkbox:checked ~ .task-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 100%;
+    height: 2px;
+    background: var(--text-muted);
+    animation: strikethroughWipe 0.4s var(--ease-out-expo) forwards;
+}
+
+@keyframes strikethroughWipe {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+/* ========================================
+   Priority Badges
+   ======================================== */
+.priority-badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.priority-high { background: rgba(239, 68, 68, 0.15); color: var(--priority-high); }
+.priority-normal { background: rgba(245, 158, 11, 0.15); color: var(--priority-normal); }
+.priority-low { background: rgba(16, 185, 129, 0.15); color: var(--priority-low); }
+
+/* ========================================
+   Pomodoro Pulse
+   ======================================== */
+.pomodoro-widget {
+    background: linear-gradient(145deg, #DC2626, #B91C1C);
+    border-radius: 1rem;
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.2s var(--ease-out-expo);
+}
+
+.pomodoro-widget:hover {
+    transform: scale(1.02);
+}
+
+.pomodoro-widget.running {
+    animation: pomoPulse 2s ease-in-out infinite;
+}
+
+@keyframes pomoPulse {
+    0%, 100% { box-shadow: 4px 4px 12px rgba(220, 38, 38, 0.3); }
+    50% { box-shadow: 0 0 25px rgba(220, 38, 38, 0.5); }
+}
+
+.pomodoro-text {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ========================================
+   Page Load Animations
+   ======================================== */
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-100%); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Sidebar animation */
+.animate-slide-in {
+    animation: slideInLeft 0.6s var(--ease-out-expo) forwards;
+}
+
+/* Staggered animations */
+.animate-fade-up {
+    animation: fadeInUp 0.5s var(--ease-out-expo) forwards;
+    opacity: 0;
+}
+
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+.stagger-6 { animation-delay: 0.6s; }
+
+/* ========================================
+   Modal Animation
+   ======================================== */
+.modal-backdrop {
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s var(--ease-out-expo);
+}
+
+.modal-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    background: var(--neu-bg);
+    box-shadow: var(--neu-shadow-outset), 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    max-width: 480px;
+    width: 90%;
+    transform: scale(0.9);
+    transition: transform 0.3s var(--ease-in-out-expo);
+}
+
+.modal-backdrop.open .modal-content {
+    transform: scale(1);
+    animation: scaleIn 0.3s var(--ease-in-out-expo) forwards;
+}
+
+/* ========================================
+   Tool Tabs
+   ======================================== */
+.tool-tab {
+    padding: 0.75rem 1.25rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    position: relative;
+    cursor: pointer;
+    transition: color 0.2s var(--ease-out-expo);
+}
+
+.tool-tab::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--accent-cyan);
+    border-radius: 3px 3px 0 0;
+    transform: scaleX(0);
+    transition: transform 0.2s var(--ease-out-expo);
+}
+
+.tool-tab.active {
+    color: var(--accent-cyan);
+}
+
+.tool-tab.active::after {
+    transform: scaleX(1);
+}
+
+/* ========================================
+   Calculator Buttons
+   ======================================== */
+.calc-btn {
+    background: var(--neu-bg);
+    box-shadow: var(--neu-shadow-outset-sm);
+    border-radius: 0.75rem;
+    transition: all 0.15s var(--ease-out-expo);
+}
+
+.calc-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--neu-shadow-outset);
+}
+
+.calc-btn:active {
+    box-shadow: var(--neu-shadow-inset-sm);
+    transform: scale(0.95);
+}
+
+.calc-btn-operator {
+    background: linear-gradient(145deg, var(--accent-cyan), #00B4D8);
+    color: white;
+}
+
+.calc-btn-equals {
+    background: linear-gradient(145deg, #10B981, #059669);
+    color: white;
+}
+
+.calc-btn-clear {
+    background: linear-gradient(145deg, var(--priority-high), #DC2626);
+    color: white;
+}
+
+/* ========================================
+   Folder Cards
+   ======================================== */
+.folder-card {
+    background: var(--neu-bg);
+    box-shadow: var(--neu-shadow-outset-sm);
+    border-radius: 1.25rem;
+    padding: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s var(--ease-out-expo);
+}
+
+.folder-card:hover {
+    box-shadow: var(--neu-shadow-outset);
+    transform: translateY(-4px);
+}
+
+.folder-card:active {
+    box-shadow: var(--neu-shadow-inset-sm);
+}
+
+.folder-icon {
+    font-size: 3rem;
+    line-height: 1;
+    transition: transform 0.2s var(--ease-out-expo);
+}
+
+.folder-card:hover .folder-icon {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+/* ========================================
+   Note Cards
+   ======================================== */
+.note-card {
+    background: var(--neu-bg);
+    box-shadow: var(--neu-shadow-outset-sm);
+    border-radius: 1rem;
+    padding: 1rem;
+    border-left: 3px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s var(--ease-out-expo);
+}
+
+.note-card:hover {
+    border-left-color: var(--accent-cyan);
+    box-shadow: var(--neu-shadow-outset);
+    transform: translateX(4px);
+}
+
+/* ========================================
+   Note Editor
+   ======================================== */
+.note-editor {
+    background: var(--neu-bg);
+    box-shadow: var(--neu-shadow-outset);
+    border-radius: 1.5rem;
+    padding: 2rem;
+}
+
+.note-area {
+    background: var(--neu-bg);
+    box-shadow: var(--neu-shadow-inset);
+    border-radius: 1rem;
+    padding: 1rem;
+    min-height: 20rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--text-primary);
+    border: none;
+    resize: none;
+    width: 100%;
+    outline: none;
+    transition: box-shadow 0.2s var(--ease-out-expo);
+}
+
+.note-area:focus {
+    box-shadow: var(--neu-shadow-inset), 0 0 0 3px var(--accent-glow);
+}
+
+/* ========================================
+   Streak Bar
+   ======================================== */
+.streak-bar {
+    background: var(--neu-bg);
+    box-shadow: var(--neu-shadow-inset-sm);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.streak-fill {
+    background: linear-gradient(90deg, #F59E0B, #EF4444);
+    border-radius: 999px;
+    transition: width 0.8s var(--ease-out-expo);
+    height: 100%;
+}
+
+/* ========================================
+   Theme Toggle
+   ======================================== */
+.theme-toggle {
+    background: var(--neu-bg);
+    box-shadow: var(--neu-shadow-outset-sm);
+    border-radius: 1rem;
+    padding: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s var(--ease-out-expo);
+}
+
+.theme-toggle:hover {
+    transform: rotate(15deg) scale(1.05);
+    box-shadow: var(--neu-shadow-outset);
+}
+
+.theme-toggle:active {
+    box-shadow: var(--neu-shadow-inset-sm);
+}
+
+.theme-icon {
+    transition: transform 0.3s var(--ease-out-expo), opacity 0.15s;
+}
+
+/* ========================================
+   Responsive Sidebar
+   ======================================== */
+@media (max-width: 1023px) {
+    .sidebar {
+        position: fixed;
+        left: -100%;
+        top: 0;
+        bottom: 0;
+        z-index: 50;
+        width: 280px;
+        transition: left 0.4s var(--ease-out-expo);
+    }
+    
+    .sidebar.open {
+        left: 0;
+    }
+    
+    .sidebar-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 40;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s var(--ease-out-expo);
+    }
+    
+    .sidebar-overlay.open {
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+
+/* ========================================
+   Utility Classes
+   ======================================== */
+.hidden { display: none !important; }
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.gap-1 { gap: 0.25rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-3 { gap: 0.75rem; }
+.gap-4 { gap: 1rem; }
+.gap-6 { gap: 1.5rem; }
+.text-sm { font-size: 0.875rem; }
+.text-xs { font-size: 0.75rem; }
+.font-medium { font-weight: 500; }
+.font-semibold { font-weight: 600; }
+.text-muted { color: var(--text-muted); }
+.text-secondary { color: var(--text-secondary); }
+.mt-2 { margin-top: 0.5rem; }
+.mt-4 { margin-top: 1rem; }
+.mt-6 { margin-top: 1.5rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+.p-4 { padding: 1rem; }
+.p-6 { padding: 1.5rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.w-full { width: 100%; }
+.h-full { height: 100%; }
+.rounded-xl { border-radius: 0.75rem; }
+.rounded-2xl { border-radius: 1rem; }
+.rounded-3xl { border-radius: 1.5rem; }
+.overflow-hidden { overflow: hidden; }
+.overflow-auto { overflow: auto; }
+.flex-1 { flex: 1; }
+.cursor-pointer { cursor: pointer; }
+
+/* Grid Utilities */
+@media (min-width: 768px) {
+    .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 1024px) {
+    .grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+}

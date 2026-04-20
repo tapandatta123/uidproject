@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScholarSync • Tasks</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="sidebar-overlay" class="sidebar-overlay lg:hidden" onclick="closeSidebar()"></div>
+
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar w-72 flex flex-col animate-slide-in">
+            <div class="flex items-center gap-3 px-6 pt-6 pb-4">
+                <div class="neu-card w-11 h-11 rounded-xl flex items-center justify-center text-2xl">📚</div>
+                <h1 class="text-xl font-display font-semibold">ScholarSync</h1>
+            </div>
+
+            <nav class="flex-1 px-3 py-4 space-y-1">
+                <a href="index.html" class="nav-item">
+                    <span class="text-xl">🏠</span>
+                    <span>Dashboard</span>
+                </a>
+                <div class="nav-item active">
+                    <span class="text-xl">✅</span>
+                    <span>Tasks</span>
+                </div>
+                <a href="tools.html" class="nav-item">
+                    <span class="text-xl">🧮</span>
+                    <span>Study Tools</span>
+                </a>
+                <a href="chatdipper.html" class="nav-item">
+                    <span class="text-xl">💬</span>
+                    <span>ChatDipper</span>
+                </a>
+                <a href="ecosystem.html" class="nav-item">
+                    <span class="text-xl">🗂️</span>
+                    <span>Ecosystem</span>
+                </a>
+            </nav>
+
+            <div class="neu-card mx-4 mb-4 p-4">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-sm text-secondary">Study Streak</span>
+                    <span class="font-semibold" style="color: #F59E0B;">🔥 7 days</span>
+                </div>
+                <div class="streak-bar h-2">
+                    <div class="streak-fill" style="width: 70%;"></div>
+                </div>
+            </div>
+
+            <a href="index.html" class="neu-card mx-4 mb-6 flex items-center gap-3 p-3 rounded-xl">
+                <div class="neu-card w-11 h-11 rounded-xl flex items-center justify-center text-2xl" style="background: linear-gradient(135deg, #8B5CF6, #06B6D4);">👨‍🎓</div>
+                <div class="flex-1">
+                    <div class="font-medium">Alex Rivera</div>
+                    <div class="text-xs text-muted">CSE • Year 3</div>
+                </div>
+            </a>
+        </aside>
+
+        <!-- Main -->
+        <main class="flex-1 flex flex-col overflow-hidden">
+            <header class="h-16 border-b border-[var(--border-color)] flex items-center justify-between px-6" style="background: var(--neu-bg);">
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleSidebar()" class="lg:hidden text-2xl p-2 neu-btn rounded-lg">☰</button>
+                    <h2 class="text-lg font-display font-semibold">All Tasks</h2>
+                </div>
+                
+                <div class="flex items-center gap-3">
+                    <button onclick="showAddTaskModal()" class="neu-btn-primary neu-btn flex items-center gap-2 px-4">
+                        <span class="text-lg">+</span>
+                        <span>NEW TASK</span>
+                    </button>
+                    
+                    <button onclick="toggleTheme()" class="theme-toggle text-xl p-2 rounded-lg">🌙</button>
+                    
+                    <div class="hidden md:flex neu-card-inset text-sm rounded-xl px-4 py-2">
+                        <span id="current-date">Thursday, April 16</span>
+                    </div>
+                    
+                    <input type="text" placeholder="Search tasks..." class="hidden lg:block w-48 neu-input">
+                </div>
+            </header>
+
+            <div class="flex-1 p-6 lg:p-8 overflow-auto">
+                <div class="w-full">
+                    <!-- Filters -->
+                    <div class="flex flex-wrap gap-3 mb-6">
+                        <select class="neu-select">
+                            <option>All Priorities</option>
+                            <option>🔴 High</option>
+                            <option>🟡 Normal</option>
+                            <option>🟢 Low</option>
+                        </select>
+                        <select class="neu-select">
+                            <option>All Types</option>
+                            <option>College Work</option>
+                            <option>Self Learning</option>
+                        </select>
+                        <input type="text" placeholder="Search..." class="neu-input w-48">
+                    </div>
+
+                    <!-- Task Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- Task 1 -->
+                        <div class="task-card animate-fade-up stagger-1" data-priority="high">
+                            <div class="flex justify-between items-start mb-2">
+                                <input type="checkbox" class="checkbox-neu task-checkbox">
+                                <span class="priority-badge priority-high">HIGH</span>
+                            </div>
+                            <div class="task-title">Complete Math Chapter 5</div>
+                            <div class="task-desc">Finish all exercises from pages 120-145.</div>
+                            <div class="flex justify-between text-xs text-muted mt-4">
+                                <span>Mathematics • College</span>
+                                <span>Today</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Task 2 -->
+                        <div class="task-card animate-fade-up stagger-2" data-priority="normal">
+                            <div class="flex justify-between items-start mb-2">
+                                <input type="checkbox" class="checkbox-neu task-checkbox">
+                                <span class="priority-badge priority-normal">NORMAL</span>
+                            </div>
+                            <div class="task-title">Physics Lab Report</div>
+                            <div class="task-desc">Write up the pendulum experiment.</div>
+                            <div class="flex justify-between text-xs text-muted mt-4">
+                                <span>Physics • College</span>
+                                <span>Today</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Task 3 -->
+                        <div class="task-card animate-fade-up stagger-3" data-priority="low">
+                            <div class="flex justify-between items-start mb-2">
+                                <input type="checkbox" class="checkbox-neu task-checkbox">
+                                <span class="priority-badge priority-low">LOW</span>
+                            </div>
+                            <div class="task-title">Review OOP Notes</div>
+                            <div class="task-desc">Go over inheritance concepts.</div>
+                            <div class="flex justify-between text-xs text-muted mt-4">
+                                <span>CSE • Self</span>
+                                <span>Today</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Completed Task -->
+                        <div class="task-card animate-fade-up stagger-4" data-priority="low">
+                            <div class="flex justify-between items-start mb-2">
+                                <input type="checkbox" checked class="checkbox-neu task-checkbox">
+                                <span class="priority-badge priority-low">DONE</span>
+                            </div>
+                            <div class="task-title">Read CS Textbook Ch.8</div>
+                            <div class="task-desc">Pages 200-250 on algorithms.</div>
+                            <div class="flex justify-between text-xs text-muted mt-4">
+                                <span>CSE • Self</span>
+                                <span>Apr 14</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Task 5 -->
+                        <div class="task-card animate-fade-up stagger-5" data-priority="high">
+                            <div class="flex justify-between items-start mb-2">
+                                <input type="checkbox" class="checkbox-neu task-checkbox">
+                                <span class="priority-badge priority-high">HIGH</span>
+                            </div>
+                            <div class="task-title">Linear Algebra Quiz</div>
+                            <div class="task-desc">Prepare for matrix operations quiz.</div>
+                            <div class="flex justify-between text-xs text-muted mt-4">
+                                <span>Mathematics • College</span>
+                                <span>Apr 18</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Task 6 -->
+                        <div class="task-card animate-fade-up stagger-6" data-priority="normal">
+                            <div class="flex justify-between items-start mb-2">
+                                <input type="checkbox" class="checkbox-neu task-checkbox">
+                                <span class="priority-badge priority-normal">NORMAL</span>
+                            </div>
+                            <div class="task-title">Group Project Meeting</div>
+                            <div class="task-desc">Discuss final presentation.</div>
+                            <div class="flex justify-between text-xs text-muted mt-4">
+                                <span>CSE • College</span>
+                                <span>Apr 20</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Task Modal -->
+    <div id="add-task-modal" class="modal-backdrop" onclick="if(event.target.id === 'add-task-modal') hideAddTaskModal()">
+        <div class="modal-content">
+            <h4 class="text-xl font-display font-semibold mb-6">Create New Task</h4>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="text-xs block mb-2 ml-2">Task Title *</label>
+                    <input id="task-title" type="text" placeholder="e.g., Complete Math homework" class="neu-input">
+                </div>
+                <div>
+                    <label class="text-xs block mb-2 ml-2">Description</label>
+                    <textarea id="task-desc" placeholder="Add details..." class="neu-input h-24" style="resize: none;"></textarea>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-xs block mb-2 ml-2">Date</label>
+                        <input type="date" class="neu-input">
+                    </div>
+                    <div>
+                        <label class="text-xs block mb-2 ml-2">Priority</label>
+                        <select class="neu-select w-full">
+                            <option>🔴 High</option>
+                            <option selected>🟡 Normal</option>
+                            <option>🟢 Low</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="text-xs block mb-2 ml-2">Subject</label>
+                    <input id="task-subject" type="text" placeholder="e.g., Mathematics" class="neu-input">
+                </div>
+            </div>
+            
+            <div class="flex gap-4 mt-6">
+                <button onclick="hideAddTaskModal()" class="neu-btn flex-1 py-3 rounded-xl">Cancel</button>
+                <button onclick="createTask()" class="neu-btn-primary neu-btn flex-1 py-3 rounded-xl font-semibold">Create Task</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
